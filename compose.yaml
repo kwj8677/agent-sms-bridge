@@ -1,0 +1,16 @@
+services:
+  bridge:
+    build: .
+    environment:
+      SMS_TOKEN: ${SMS_TOKEN:?Set SMS_TOKEN}
+      SMS_URL: ${SMS_URL:-http://127.0.0.1:8080}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - messages:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  messages: {}

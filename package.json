@@ -1,0 +1,11 @@
+{
+  "name": "agent-sms-bridge",
+  "version": "1.0.0",
+  "description": "A file-backed SMS draft queue with signed mobile previews and a CLI",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "bin": { "sms-bridge": "server.mjs", "sms-bridge-cli": "cli.mjs" },
+  "files": ["*.mjs", "README.ko.md", ".env.example", "deploy/", ".dockerignore", "Dockerfile", "compose.yaml", "test/"],
+  "scripts": { "start": "node server.mjs", "test": "node test/bridge.test.mjs" }
+}

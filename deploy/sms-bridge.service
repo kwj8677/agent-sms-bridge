@@ -1,0 +1,16 @@
+[Unit]
+Description=Agent SMS Bridge
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/agent-sms-bridge
+EnvironmentFile=%h/agent-sms-bridge/.env
+ExecStart=/usr/bin/node server.mjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
